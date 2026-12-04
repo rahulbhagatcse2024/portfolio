@@ -1,0 +1,703 @@
+:root {
+  color-scheme: light;
+  /* Making Software light palette, as indexed by Gradient Deck. */
+  --paper: #fbfbfb;
+  --ink: #141414;
+  --muted: #505360;
+  --blue: #103dff;
+  --blue-hover: #092ab8;
+  --line: #e1e1e1;
+  --diagram: #f4f5f9;
+  --ice: #e6ebff;
+  --periwinkle: #97acff;
+  --white: #fff;
+  --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --mono: "DM Mono", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-block-start: 1.25rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 var(--sans);
+}
+
+p, h1, h2, h3, figure, dl, dd {
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: .23em;
+}
+
+a:hover {
+  color: var(--blue-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(70rem, calc(100% - clamp(2rem, 9vw, 8rem)));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  inset: .5rem auto auto .5rem;
+  z-index: 2;
+  transform: translateY(-160%);
+  padding: .65rem 1rem;
+  background: var(--white);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem 1.5rem;
+  min-height: 4.75rem;
+  padding-block: .45rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark, nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.wordmark {
+  color: var(--blue);
+  font-family: var(--display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem clamp(.9rem, 3vw, 2rem);
+}
+
+nav a {
+  color: var(--ink);
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover, .wordmark:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, .42fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.4rem, 8.2vw, 7.6rem) clamp(3rem, 6vw, 5.25rem);
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(4rem, 8.2vw, 7.35rem);
+  line-height: .91;
+  letter-spacing: -.075em;
+}
+
+h2 {
+  font-size: clamp(2.45rem, 5.25vw, 4.35rem);
+  line-height: .99;
+  letter-spacing: -.06em;
+}
+
+h3 {
+  font-size: clamp(1.23rem, 2.4vw, 1.52rem);
+  line-height: 1.24;
+  letter-spacing: -.028em;
+}
+
+.hero-role {
+  max-width: 30ch;
+  margin-top: 1.15rem;
+  font-size: clamp(1.13rem, 2.16vw, 1.52rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero-intro {
+  max-width: 42ch;
+  margin-top: .7rem;
+  color: var(--muted);
+  font-size: 1.075rem;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin-top: 1.4rem;
+}
+
+.hero-contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: .55rem .95rem;
+  border-radius: 3px;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--blue-hover);
+  color: var(--white);
+}
+
+.at-a-glance {
+  border-left: 2px solid var(--blue);
+  padding-left: clamp(1rem, 2.75vw, 1.7rem);
+}
+
+.at-a-glance div + div {
+  margin-top: 1rem;
+}
+
+.at-a-glance dt, .project-kicker, .handoff figcaption, .skill-level, .entry-date {
+  font: 500 .81rem/1.5 var(--mono);
+  letter-spacing: .035em;
+}
+
+.at-a-glance dt {
+  color: var(--muted);
+}
+
+.at-a-glance dd {
+  margin-top: .1rem;
+  font-weight: 600;
+}
+
+.section {
+  padding-block: clamp(2.7rem, 5.4vw, 4.85rem);
+  border-top: 1px solid var(--line);
+}
+
+.project-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: .45rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+  color: var(--blue);
+}
+
+.project-layout, .skills-layout, .background-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 1.65rem clamp(1.75rem, 6vw, 5.4rem);
+  align-items: start;
+}
+
+.project-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-copy p {
+  max-width: 49ch;
+  margin-top: .8rem;
+  color: var(--muted);
+}
+
+.project-copy .lead {
+  margin-top: 1rem;
+  color: var(--ink);
+  font-size: 1.13rem;
+  font-weight: 700;
+}
+
+.project-copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.handoff {
+  --grid-line: #103dff0d;
+  padding: clamp(1rem, 3.3vw, 1.65rem);
+  border: 1px solid var(--periwinkle);
+  background-color: var(--diagram);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+}
+
+.handoff figcaption {
+  margin-bottom: .8rem;
+  color: var(--blue);
+}
+
+.handoff-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.handoff-track li {
+  display: grid;
+  align-content: start;
+  gap: .1rem;
+  padding: .4rem .45rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: .86rem;
+}
+
+.handoff-track li[aria-current="step"] {
+  border-color: var(--blue);
+  background: var(--ice);
+}
+
+.handoff-track span {
+  color: var(--muted);
+  font: .76rem/1.4 var(--mono);
+}
+
+.handoff-track [data-state="complete"] span {
+  color: #166044;
+}
+
+.handoff-track [data-state="blocked"] {
+  border-color: #9d3a30;
+  background: #fff2ee;
+}
+
+.handoff-track [data-state="blocked"] span {
+  color: #8a2d25;
+}
+
+.handoff-demo {
+  margin-top: .8rem;
+  padding: clamp(.85rem, 2vw, 1.15rem);
+  border: 1px solid var(--periwinkle);
+  background: var(--white);
+}
+
+.handoff-demo h3 {
+  font-size: 1.12rem;
+}
+
+.handoff-guide {
+  min-height: 2.9rem;
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.handoff-field {
+  margin-top: .75rem;
+}
+
+.handoff-field label {
+  display: block;
+  margin-bottom: .22rem;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.handoff-field input, .handoff-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: .4rem .55rem;
+  border: 1px solid #777b89;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.handoff-output {
+  margin-top: .85rem;
+  border: 1px solid var(--line);
+  background: var(--diagram);
+}
+
+.handoff-output-label {
+  padding: .35rem .62rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--blue-hover);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.handoff-output[data-state="blocked"] .handoff-output-label {
+  color: #8a2d25;
+}
+
+.handoff-output pre {
+  margin: 0;
+  padding: .5rem .62rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.handoff-output code {
+  color: var(--ink);
+  font: .8rem/1.55 var(--mono);
+}
+
+.handoff-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  margin-top: .85rem;
+}
+
+.handoff-actions button {
+  font: 700 .93rem/1.3 var(--sans);
+  cursor: pointer;
+}
+
+.handoff-reset {
+  min-height: 44px;
+  padding: .3rem .45rem;
+  border: 0;
+  background: transparent;
+  color: var(--blue-hover);
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+
+@media (max-width: 900px) {
+  .handoff-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skills-layout {
+  margin-top: clamp(1.35rem, 3vw, 2rem);
+}
+
+.skill-list > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, .8fr) minmax(0, 1.4fr);
+  gap: .2rem .9rem;
+  padding-block: .75rem;
+  border-top: 1px solid var(--line);
+}
+
+.skill-list dt {
+  font-weight: 700;
+}
+
+.skill-list dd {
+  color: var(--muted);
+}
+
+.skill-level {
+  display: block;
+  margin-bottom: .15rem;
+  color: var(--blue);
+}
+
+.credential-panel {
+  padding: clamp(1.05rem, 3vw, 1.45rem);
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.credentials {
+  margin: .65rem 0 .45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.credentials li {
+  display: grid;
+  gap: .12rem;
+  padding-block: .55rem;
+}
+
+.credentials span, details ul, .timeline-entry p:not(.entry-date), .contact p {
+  color: var(--muted);
+}
+
+.credentials span {
+  font-size: .93rem;
+}
+
+details {
+  border-top: 1px solid var(--line);
+}
+
+details summary {
+  align-content: center;
+  min-height: 48px;
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+details ul {
+  margin-block: 0 .45rem;
+  padding-inline-start: 1.25rem;
+  font-size: .95rem;
+}
+
+details li + li {
+  margin-top: .2rem;
+}
+
+.timeline-entry {
+  padding-bottom: 1.2rem;
+}
+
+.timeline-entry + .timeline-entry {
+  padding: 1.2rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry-date {
+  margin-bottom: .35rem;
+  color: var(--blue);
+}
+
+.timeline-entry p:not(.entry-date) {
+  margin-top: .35rem;
+}
+
+.section.contact {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+
+.contact-intro {
+  margin-bottom: clamp(.85rem, 2.35vw, 1.45rem);
+  text-align: center;
+}
+
+.contact-intro p {
+  margin-top: .6rem;
+}
+
+.contact-shell {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+  border: 1px solid var(--periwinkle);
+  border-top: 3px solid var(--blue);
+  border-radius: 4px;
+  background: var(--white);
+}
+
+.contact-directory {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: start;
+  gap: .15rem 1.35rem;
+  padding: clamp(.85rem, 2.5vw, 1.2rem);
+  background: var(--ice);
+}
+
+.contact-method h3 {
+  font-size: .92rem;
+}
+
+.contact-address {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.contact-form {
+  padding: clamp(.85rem, 2.5vw, 1.2rem);
+  border-top: 1px solid var(--periwinkle);
+}
+
+.contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem .9rem;
+  margin-top: .75rem;
+}
+
+.contact-field {
+  display: grid;
+  gap: .28rem;
+  min-width: 0;
+}
+
+.contact-field-wide {
+  grid-column: 1 / -1;
+}
+
+.contact-field label {
+  font-weight: 700;
+}
+
+.contact-field label span {
+  color: var(--muted);
+  font-size: .92em;
+  font-weight: 400;
+}
+
+.contact-field input, .contact-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: .5rem .65rem;
+  border: 1px solid #777b89;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.contact-field textarea {
+  resize: vertical;
+}
+
+.contact-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+  margin-top: .85rem;
+}
+
+.contact-form-actions .button {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form-actions p {
+  font-size: .91rem;
+}
+
+.contact .draft-status {
+  color: var(--blue-hover);
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.contact .draft-status:not(:empty) {
+  margin-top: .55rem;
+}
+
+.draft-link:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.1rem;
+  margin-top: .6rem;
+}
+
+.contact-links a, .site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.contact-links a {
+  font-weight: 700;
+}
+
+.site-footer {
+  min-height: 4rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media (max-width: 730px) {
+  .hero, .project-layout, .skills-layout, .background-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    gap: 1.55rem;
+  }
+
+  .at-a-glance {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.4rem;
+  }
+
+  .at-a-glance div + div {
+    margin-top: 0;
+  }
+
+  .project-layout, .skills-layout, .background-layout {
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 430px) {
+  h1 {
+    font-size: clamp(3.1rem, 13.5vw, 4rem);
+  }
+
+  .skill-list > div {
+    grid-template-columns: 1fr;
+  }
+
+  .at-a-glance {
+    column-gap: 1.1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-directory, .contact-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-directory {
+    gap: .55rem;
+  }
+}
