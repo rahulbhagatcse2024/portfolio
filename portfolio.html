@@ -32,7 +32,7 @@
         <p class="hero-role">Computer Science &amp; Engineering student at IIST</p>
         <p class="hero-intro">I’m interested in how software gets built, tested, and handed off. My current focus is AI engineering and DevOps.</p>
         <div class="hero-actions">
-          <a class="button" href="#projects">View my project</a>
+          <a class="button" href="#projects">View my projects</a>
           <a class="hero-contact" href="#contact">Contact me</a>
         </div>
       </div>
@@ -52,52 +52,108 @@
       </dl>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="work-title">
-      <div class="project-kicker">
-        <span>Project proposal</span>
-        <span>NexusMCP</span>
-      </div>
-      <div class="project-layout">
-        <div class="project-copy">
-          <h2 id="work-title">AI Handoff System</h2>
-          <p class="lead">How can a coding assistant pick up a half-finished task after the previous session ends?</p>
-          <p>My lab proposal describes a local server that gives the next assistant a structured snapshot of the work in progress. It would carry over unstaged Git changes, decisions already made, and pending tasks.</p>
-          <p>The design uses <strong>Node.js</strong> to expose snapshots as MCP resources over stdio. It pairs <strong>simple-git</strong> and <strong>SQLite</strong> for diff tracking with <strong>Zod</strong> and <strong>JSON Schema</strong> to validate the data.</p>
-          <p>Before another assistant resumes the task, <strong>Tree-sitter</strong> would check for syntax errors and <strong>Docker</strong> would run tests in an isolated environment.</p>
+    <section class="section" id="projects" aria-label="Selected work">
+      <article class="project-entry" aria-labelledby="localsathi-title">
+        <div class="project-kicker">
+          <span>Live web app</span>
+          <a class="kicker-link" href="https://localsathii.in" target="_blank" rel="noopener noreferrer">localsathii.in</a>
         </div>
-        <figure class="handoff">
-          <figcaption>Interactive handoff simulation</figcaption>
-          <ol class="handoff-track" id="handoff-track" aria-label="Handoff stages" role="list">
-            <li><strong>Capture</strong><span></span></li>
-            <li><strong>Validate</strong><span></span></li>
-            <li><strong>Preflight</strong><span></span></li>
-            <li><strong>Resume</strong><span></span></li>
-          </ol>
-          <form class="handoff-demo" id="handoff-demo" aria-labelledby="handoff-title" hidden>
-            <h3 id="handoff-title"></h3>
-            <p class="handoff-guide" id="handoff-guide"></p>
-            <div class="handoff-field" id="handoff-task-field">
-              <label for="handoff-task">Next task</label>
-              <input id="handoff-task" value="Add a session expiry test" maxlength="85" pattern=".*\S.*" required>
+        <div class="project-layout">
+          <div class="project-copy">
+            <h2 id="localsathi-title">LocalSathi</h2>
+            <p class="lead">Skilled work close to home for factories and workshops in Pithampur.</p>
+            <p>A bilingual hiring platform connecting machine operators, welders, ITI fitters, and assembly workers with local factories and workshops across Pithampur, Sagore, Rau, and Mhow.</p>
+            <p>Workers can publish skill profiles, filter openings by trade and experience, and track applications, while employers browse the worker directory, post jobs, and send hiring invitations.</p>
+            <p>Built with <strong>React</strong>, <strong>React Router</strong>, and <strong>Vite</strong> in <strong>English</strong> and <strong>हिन्दी</strong>, featuring email and <strong>Google</strong> sign-in, an in-app support drawer, and <strong>Cloudflare</strong> delivery.</p>
+            <div class="project-actions">
+              <a class="button" href="https://localsathii.in" target="_blank" rel="noopener noreferrer">
+                Visit localsathii.in
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/>
+                  <path d="M7 7h10v10"/>
+                </svg>
+              </a>
             </div>
-            <div class="handoff-field" id="handoff-check-field" hidden>
-              <label for="handoff-check">Simulated test result</label>
-              <select id="handoff-check" disabled>
-                <option value="pass">Tests pass</option>
-                <option value="fail">One test fails</option>
-              </select>
+          </div>
+          <figure class="handoff" id="localsathi-preview">
+            <div class="preview-head">
+              <figcaption>Interactive app preview</figcaption>
+              <div class="lang-switch" id="ls-lang-switch" role="group" aria-label="Preview language" hidden>
+                <button class="lang-toggle" type="button" data-lang="en" aria-pressed="true">English</button>
+                <button class="lang-toggle" type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+              </div>
             </div>
-            <div class="handoff-output">
-              <p class="handoff-output-label" id="handoff-output-label" role="status"></p>
-              <pre aria-labelledby="handoff-output-label"><code id="handoff-output"></code></pre>
+            <div class="handoff-track preview-tabs" id="ls-tabs" role="tablist" aria-label="LocalSathi app views">
+              <button type="button" role="tab" id="ls-tab-jobs" data-view="jobs" aria-selected="true" aria-controls="ls-preview-panel"><strong>Jobs</strong><span>Filter openings</span></button>
+              <button type="button" role="tab" id="ls-tab-workers" data-view="workers" aria-selected="false" aria-controls="ls-preview-panel"><strong>Workers</strong><span>Skill directory</span></button>
+              <button type="button" role="tab" id="ls-tab-dashboards" data-view="dashboards" aria-selected="false" aria-controls="ls-preview-panel"><strong>Dashboards</strong><span>Track &amp; invite</span></button>
+              <button type="button" role="tab" id="ls-tab-support" data-view="support" aria-selected="false" aria-controls="ls-preview-panel"><strong>Support</strong><span>Built-in guide</span></button>
             </div>
-            <div class="handoff-actions">
-              <button class="button" id="handoff-next" type="submit">Capture snapshot</button>
-              <button class="handoff-reset" id="handoff-reset" type="button" hidden>Reset</button>
+            <div class="handoff-demo" id="ls-preview-panel" role="tabpanel" aria-labelledby="ls-tab-jobs">
+              <h3 id="ls-preview-title">Search factory &amp; workshop jobs</h3>
+              <p class="handoff-guide" id="ls-preview-guide">Filter open roles across Pithampur sectors by trade, job type, and experience.</p>
+              <div class="handoff-output">
+                <p class="handoff-output-label" id="ls-preview-route">Route: /jobs · English UI</p>
+                <pre aria-labelledby="ls-preview-route"><code id="ls-preview-body">Trades: CNC Operator · Welder · ITI Fitter
+Areas: Sector 1–3, Pithampur · Sagore · Rau · Mhow
+Filters: Job type, minimum experience, urgent hiring</code></pre>
+              </div>
+              <div class="handoff-actions">
+                <button class="button" id="ls-preview-next" type="button" hidden>Next: Workers</button>
+                <a class="preview-link" id="ls-preview-link" href="https://localsathii.in/jobs" target="_blank" rel="noopener noreferrer">Open /jobs</a>
+              </div>
             </div>
-          </form>
-        </figure>
-      </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project-entry" aria-labelledby="work-title">
+        <div class="project-kicker">
+          <span>Project proposal</span>
+          <span>NexusMCP</span>
+        </div>
+        <div class="project-layout">
+          <div class="project-copy">
+            <h2 id="work-title">AI Handoff System</h2>
+            <p class="lead">How can a coding assistant pick up a half-finished task after the previous session ends?</p>
+            <p>My lab proposal describes a local server that gives the next assistant a structured snapshot of the work in progress. It would carry over unstaged Git changes, decisions already made, and pending tasks.</p>
+            <p>The design uses <strong>Node.js</strong> to expose snapshots as MCP resources over stdio. It pairs <strong>simple-git</strong> and <strong>SQLite</strong> for diff tracking with <strong>Zod</strong> and <strong>JSON Schema</strong> to validate the data.</p>
+            <p>Before another assistant resumes the task, <strong>Tree-sitter</strong> would check for syntax errors and <strong>Docker</strong> would run tests in an isolated environment.</p>
+          </div>
+          <figure class="handoff">
+            <figcaption>Interactive handoff simulation</figcaption>
+            <ol class="handoff-track" id="handoff-track" aria-label="Handoff stages" role="list">
+              <li><strong>Capture</strong><span></span></li>
+              <li><strong>Validate</strong><span></span></li>
+              <li><strong>Preflight</strong><span></span></li>
+              <li><strong>Resume</strong><span></span></li>
+            </ol>
+            <form class="handoff-demo" id="handoff-demo" aria-labelledby="handoff-title" hidden>
+              <h3 id="handoff-title"></h3>
+              <p class="handoff-guide" id="handoff-guide"></p>
+              <div class="handoff-field" id="handoff-task-field">
+                <label for="handoff-task">Next task</label>
+                <input id="handoff-task" value="Add a session expiry test" maxlength="85" pattern=".*\S.*" required>
+              </div>
+              <div class="handoff-field" id="handoff-check-field" hidden>
+                <label for="handoff-check">Simulated test result</label>
+                <select id="handoff-check" disabled>
+                  <option value="pass">Tests pass</option>
+                  <option value="fail">One test fails</option>
+                </select>
+              </div>
+              <div class="handoff-output">
+                <p class="handoff-output-label" id="handoff-output-label" role="status"></p>
+                <pre aria-labelledby="handoff-output-label"><code id="handoff-output"></code></pre>
+              </div>
+              <div class="handoff-actions">
+                <button class="button" id="handoff-next" type="submit">Capture snapshot</button>
+                <button class="handoff-reset" id="handoff-reset" type="button" hidden>Reset</button>
+              </div>
+            </form>
+          </figure>
+        </div>
+      </article>
     </section>
 
     <section class="section" id="skills" aria-labelledby="skills-title">

@@ -218,6 +218,12 @@ h3 {
   border-top: 1px solid var(--line);
 }
 
+.project-entry + .project-entry {
+  margin-top: clamp(2.6rem, 5.2vw, 4.5rem);
+  padding-top: clamp(2.6rem, 5.2vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
 .project-kicker {
   display: flex;
   justify-content: space-between;
@@ -225,6 +231,15 @@ h3 {
   flex-wrap: wrap;
   margin-bottom: 1.1rem;
   color: var(--blue);
+}
+
+.kicker-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kicker-link:hover {
+  text-decoration: underline;
 }
 
 .project-layout, .skills-layout, .background-layout {
@@ -236,6 +251,10 @@ h3 {
 
 .project-layout {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-copy, .handoff {
+  min-width: 0;
 }
 
 .project-copy p {
@@ -256,6 +275,19 @@ h3 {
   font-weight: 600;
 }
 
+.project-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin-top: 1.35rem;
+}
+
+.button svg {
+  margin-left: .45rem;
+  flex-shrink: 0;
+}
+
 .handoff {
   --grid-line: #103dff0d;
   padding: clamp(1rem, 3.3vw, 1.65rem);
@@ -270,6 +302,46 @@ h3 {
   color: var(--blue);
 }
 
+.preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem .85rem;
+  margin-bottom: .8rem;
+}
+
+.preview-head figcaption {
+  margin-bottom: 0;
+}
+
+.lang-switch:not([hidden]) {
+  display: inline-flex;
+  border: 1px solid var(--periwinkle);
+  border-radius: 3px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.lang-toggle {
+  min-height: 44px;
+  padding: .25rem .7rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 .81rem/1.3 var(--sans);
+  cursor: pointer;
+}
+
+.lang-toggle + .lang-toggle {
+  border-left: 1px solid var(--line);
+}
+
+.lang-toggle[aria-pressed="true"] {
+  background: var(--blue);
+  color: var(--white);
+}
+
 .handoff-track {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -279,17 +351,30 @@ h3 {
   list-style: none;
 }
 
-.handoff-track li {
+.handoff-track li, .handoff-track button {
   display: grid;
   align-content: start;
   gap: .1rem;
+  width: 100%;
+  min-height: 44px;
   padding: .4rem .45rem;
   border: 1px solid var(--line);
   background: var(--white);
+  color: var(--ink);
+  font: inherit;
   font-size: .86rem;
+  text-align: left;
 }
 
-.handoff-track li[aria-current="step"] {
+.handoff-track button {
+  cursor: pointer;
+}
+
+.handoff-track button:hover {
+  border-color: var(--periwinkle);
+}
+
+.handoff-track li[aria-current="step"], .handoff-track button[aria-selected="true"] {
   border-color: var(--blue);
   background: var(--ice);
 }
@@ -390,19 +475,27 @@ h3 {
   margin-top: .85rem;
 }
 
-.handoff-actions button {
+.handoff-actions .button {
+  border: 0;
   font: 700 .93rem/1.3 var(--sans);
   cursor: pointer;
 }
 
-.handoff-reset {
+.handoff-reset, .preview-link {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   padding: .3rem .45rem;
   border: 0;
   background: transparent;
   color: var(--blue-hover);
+  font: 700 .93rem/1.3 var(--sans);
   text-decoration: underline;
   text-underline-offset: .23em;
+}
+
+.handoff-reset {
+  cursor: pointer;
 }
 
 @media (max-width: 900px) {
@@ -656,7 +749,7 @@ details li + li {
 
 @media (max-width: 730px) {
   .hero, .project-layout, .skills-layout, .background-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero {
