@@ -3,31 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbfbfb">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Rahul Bhagat, a computer science and engineering student at IIST interested in AI engineering and DevOps.">
   <title>Rahul Bhagat | Computer Science Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="portfolio.js" defer></script>
 </head>
 <body id="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header wrap">
-    <a class="wordmark" href="#home">Rahul Bhagat</a>
-    <nav aria-label="Main navigation">
-      <a href="#projects">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">Background</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <header class="site-header">
+    <div class="site-nav wrap">
+      <a class="wordmark" href="#home">Rahul Bhagat</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="page-title">
-      <div>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div class="hero-copy">
         <h1 id="page-title">Rahul Bhagat</h1>
         <p class="hero-role">Computer Science &amp; Engineering student at IIST</p>
         <p class="hero-intro">I’m interested in how software gets built, tested, and handed off. My current focus is AI engineering and DevOps.</p>
@@ -36,6 +38,7 @@
           <a class="hero-contact" href="#contact">Contact me</a>
         </div>
       </div>
+      <img class="hero-art" src="assets/processor-study.webp" width="1536" height="1024" alt="" fetchpriority="high">
       <dl class="at-a-glance">
         <div>
           <dt>Based in</dt>
@@ -52,183 +55,187 @@
       </dl>
     </section>
 
-    <section class="section" id="projects" aria-label="Selected work">
-      <article class="project-entry" aria-labelledby="localsathi-title">
-        <div class="project-kicker">
-          <span>Live web app</span>
-          <a class="kicker-link" href="https://localsathii.in" target="_blank" rel="noopener noreferrer">localsathii.in</a>
-        </div>
-        <div class="project-layout">
-          <div class="project-copy">
-            <h2 id="localsathi-title">LocalSathi</h2>
-            <p class="lead">Skilled work close to home for factories and workshops in Pithampur.</p>
-            <p>A bilingual hiring platform connecting machine operators, welders, ITI fitters, and assembly workers with local factories and workshops across Pithampur, Sagore, Rau, and Mhow.</p>
-            <p>Workers can publish skill profiles, filter openings by trade and experience, and track applications, while employers browse the worker directory, post jobs, and send hiring invitations.</p>
-            <p>Built with <strong>React</strong>, <strong>React Router</strong>, and <strong>Vite</strong> in <strong>English</strong> and <strong>हिन्दी</strong>, featuring email and <strong>Google</strong> sign-in, an in-app support drawer, and <strong>Cloudflare</strong> delivery.</p>
-            <div class="project-actions">
-              <a class="button" href="https://localsathii.in" target="_blank" rel="noopener noreferrer">
-                Visit localsathii.in
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7"/>
-                  <path d="M7 7h10v10"/>
-                </svg>
-              </a>
-            </div>
+    <section class="section work" id="projects" aria-labelledby="work-heading">
+      <div class="wrap">
+        <h2 id="work-heading">Selected work</h2>
+        <article class="project-entry" aria-labelledby="localsathi-title">
+          <div class="project-kicker">
+            <span>Live web app</span>
           </div>
-          <figure class="handoff" id="localsathi-preview">
-            <div class="preview-head">
-              <figcaption>Interactive app preview</figcaption>
-              <div class="lang-switch" id="ls-lang-switch" role="group" aria-label="Preview language" hidden>
-                <button class="lang-toggle" type="button" data-lang="en" aria-pressed="true">English</button>
-                <button class="lang-toggle" type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+          <div class="project-layout">
+            <div class="project-copy">
+              <h3 id="localsathi-title">LocalSathi</h3>
+              <p class="lead">Skilled work close to home for factories and workshops in Pithampur.</p>
+              <p>A bilingual hiring platform connecting machine operators, welders, ITI fitters, and assembly workers with local factories and workshops across Pithampur, Sagore, Rau, and Mhow.</p>
+              <p>Workers can publish skill profiles, filter openings by trade and experience, and track applications, while employers browse the worker directory, post jobs, and send hiring invitations.</p>
+              <p>Built with <strong>React</strong>, <strong>React Router</strong>, and <strong>Vite</strong> in <strong>English</strong> and <strong>हिन्दी</strong>, featuring email and <strong>Google</strong> sign-in, an in-app support drawer, and <strong>Cloudflare</strong> delivery.</p>
+              <div class="project-actions">
+                <a class="button" href="https://localsathii.in" target="_blank" rel="noopener noreferrer">
+                  Visit localsathii.in
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/>
+                    <path d="M7 7h10v10"/>
+                  </svg>
+                </a>
               </div>
             </div>
-            <div class="handoff-track preview-tabs" id="ls-tabs" role="tablist" aria-label="LocalSathi app views">
-              <button type="button" role="tab" id="ls-tab-jobs" data-view="jobs" aria-selected="true" aria-controls="ls-preview-panel"><strong>Jobs</strong><span>Filter openings</span></button>
-              <button type="button" role="tab" id="ls-tab-workers" data-view="workers" aria-selected="false" aria-controls="ls-preview-panel"><strong>Workers</strong><span>Skill directory</span></button>
-              <button type="button" role="tab" id="ls-tab-dashboards" data-view="dashboards" aria-selected="false" aria-controls="ls-preview-panel"><strong>Dashboards</strong><span>Track &amp; invite</span></button>
-              <button type="button" role="tab" id="ls-tab-support" data-view="support" aria-selected="false" aria-controls="ls-preview-panel"><strong>Support</strong><span>Built-in guide</span></button>
-            </div>
-            <div class="handoff-demo" id="ls-preview-panel" role="tabpanel" aria-labelledby="ls-tab-jobs">
-              <h3 id="ls-preview-title">Search factory &amp; workshop jobs</h3>
-              <p class="handoff-guide" id="ls-preview-guide">Filter open roles across Pithampur sectors by trade, job type, and experience.</p>
-              <div class="handoff-output">
-                <p class="handoff-output-label" id="ls-preview-route">Route: /jobs · English UI</p>
-                <pre aria-labelledby="ls-preview-route"><code id="ls-preview-body">Trades: CNC Operator · Welder · ITI Fitter
+            <figure class="handoff" id="localsathi-preview">
+              <figcaption class="preview-head">
+                <span>Interactive app preview</span>
+                <span class="lang-switch" id="ls-lang-switch" role="group" aria-label="Preview language" hidden>
+                  <button class="lang-toggle" type="button" data-lang="en" aria-pressed="true">English</button>
+                  <button class="lang-toggle" type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+                </span>
+              </figcaption>
+              <div class="handoff-track" id="ls-tabs" role="tablist" aria-label="LocalSathi app views">
+                <button type="button" role="tab" id="ls-tab-jobs" data-view="jobs" aria-selected="true" tabindex="0" aria-controls="ls-preview-panel"><strong>Jobs</strong><span>Filter openings</span></button>
+                <button type="button" role="tab" id="ls-tab-workers" data-view="workers" aria-selected="false" tabindex="-1" aria-controls="ls-preview-panel"><strong>Workers</strong><span>Skill directory</span></button>
+                <button type="button" role="tab" id="ls-tab-dashboards" data-view="dashboards" aria-selected="false" tabindex="-1" aria-controls="ls-preview-panel"><strong>Dashboards</strong><span>Track &amp; invite</span></button>
+                <button type="button" role="tab" id="ls-tab-support" data-view="support" aria-selected="false" tabindex="-1" aria-controls="ls-preview-panel"><strong>Support</strong><span>Built-in guide</span></button>
+              </div>
+              <div class="handoff-demo" id="ls-preview-panel" role="tabpanel" aria-labelledby="ls-tab-jobs">
+                <h4 id="ls-preview-title">Search factory &amp; workshop jobs</h4>
+                <p class="handoff-guide" id="ls-preview-guide">Filter open roles across Pithampur sectors by trade, job type, and experience.</p>
+                <div class="handoff-output">
+                  <p class="handoff-output-label" id="ls-preview-route">Route: /jobs · English UI</p>
+                  <pre aria-labelledby="ls-preview-route"><code id="ls-preview-body">Trades: CNC Operator · Welder · ITI Fitter
 Areas: Sector 1–3, Pithampur · Sagore · Rau · Mhow
 Filters: Job type, minimum experience, urgent hiring</code></pre>
+                </div>
+                <div class="handoff-actions">
+                  <button class="outline-button" id="ls-preview-next" type="button" hidden>Next: Workers</button>
+                  <a class="preview-link" id="ls-preview-link" href="https://localsathii.in/jobs" target="_blank" rel="noopener noreferrer">Open /jobs</a>
+                </div>
               </div>
-              <div class="handoff-actions">
-                <button class="button" id="ls-preview-next" type="button" hidden>Next: Workers</button>
-                <a class="preview-link" id="ls-preview-link" href="https://localsathii.in/jobs" target="_blank" rel="noopener noreferrer">Open /jobs</a>
-              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project-entry" aria-labelledby="work-title">
+          <div class="project-kicker">
+            <span>Project proposal</span>
+            <span>NexusMCP</span>
+          </div>
+          <div class="project-layout">
+            <div class="project-copy">
+              <h3 id="work-title">AI Handoff System</h3>
+              <p class="lead">How can a coding assistant pick up a half-finished task after the previous session ends?</p>
+              <p>My lab proposal describes a local server that gives the next assistant a structured snapshot of the work in progress. It would carry over unstaged Git changes, decisions already made, and pending tasks.</p>
+              <p>The design uses <strong>Node.js</strong> to expose snapshots as MCP resources over stdio. It pairs <strong>simple-git</strong> and <strong>SQLite</strong> for diff tracking with <strong>Zod</strong> and <strong>JSON Schema</strong> to validate the data.</p>
+              <p>Before another assistant resumes the task, <strong>Tree-sitter</strong> would check for syntax errors and <strong>Docker</strong> would run tests in an isolated environment.</p>
             </div>
-          </figure>
-        </div>
-      </article>
-
-      <article class="project-entry" aria-labelledby="work-title">
-        <div class="project-kicker">
-          <span>Project proposal</span>
-          <span>NexusMCP</span>
-        </div>
-        <div class="project-layout">
-          <div class="project-copy">
-            <h2 id="work-title">AI Handoff System</h2>
-            <p class="lead">How can a coding assistant pick up a half-finished task after the previous session ends?</p>
-            <p>My lab proposal describes a local server that gives the next assistant a structured snapshot of the work in progress. It would carry over unstaged Git changes, decisions already made, and pending tasks.</p>
-            <p>The design uses <strong>Node.js</strong> to expose snapshots as MCP resources over stdio. It pairs <strong>simple-git</strong> and <strong>SQLite</strong> for diff tracking with <strong>Zod</strong> and <strong>JSON Schema</strong> to validate the data.</p>
-            <p>Before another assistant resumes the task, <strong>Tree-sitter</strong> would check for syntax errors and <strong>Docker</strong> would run tests in an isolated environment.</p>
+            <figure class="handoff">
+              <figcaption>Interactive handoff simulation</figcaption>
+              <ol class="handoff-track" id="handoff-track" aria-label="Handoff stages" role="list">
+                <li><strong>Capture</strong><span></span></li>
+                <li><strong>Validate</strong><span></span></li>
+                <li><strong>Preflight</strong><span></span></li>
+                <li><strong>Resume</strong><span></span></li>
+              </ol>
+              <form class="handoff-demo" id="handoff-demo" aria-labelledby="handoff-title" hidden>
+                <h4 id="handoff-title"></h4>
+                <p class="handoff-guide" id="handoff-guide"></p>
+                <div class="handoff-field" id="handoff-task-field">
+                  <label for="handoff-task">Next task</label>
+                  <input id="handoff-task" value="Add a session expiry test" maxlength="85" pattern=".*\S.*" required>
+                </div>
+                <div class="handoff-field" id="handoff-check-field" hidden>
+                  <label for="handoff-check">Simulated test result</label>
+                  <select id="handoff-check" disabled>
+                    <option value="pass">Tests pass</option>
+                    <option value="fail">One test fails</option>
+                  </select>
+                </div>
+                <div class="handoff-output">
+                  <p class="handoff-output-label" id="handoff-output-label" role="status"></p>
+                  <pre aria-labelledby="handoff-output-label"><code id="handoff-output"></code></pre>
+                </div>
+                <div class="handoff-actions">
+                  <button class="outline-button" id="handoff-next" type="submit">Capture snapshot</button>
+                  <button class="handoff-reset" id="handoff-reset" type="button" hidden>Reset</button>
+                </div>
+              </form>
+            </figure>
           </div>
-          <figure class="handoff">
-            <figcaption>Interactive handoff simulation</figcaption>
-            <ol class="handoff-track" id="handoff-track" aria-label="Handoff stages" role="list">
-              <li><strong>Capture</strong><span></span></li>
-              <li><strong>Validate</strong><span></span></li>
-              <li><strong>Preflight</strong><span></span></li>
-              <li><strong>Resume</strong><span></span></li>
-            </ol>
-            <form class="handoff-demo" id="handoff-demo" aria-labelledby="handoff-title" hidden>
-              <h3 id="handoff-title"></h3>
-              <p class="handoff-guide" id="handoff-guide"></p>
-              <div class="handoff-field" id="handoff-task-field">
-                <label for="handoff-task">Next task</label>
-                <input id="handoff-task" value="Add a session expiry test" maxlength="85" pattern=".*\S.*" required>
-              </div>
-              <div class="handoff-field" id="handoff-check-field" hidden>
-                <label for="handoff-check">Simulated test result</label>
-                <select id="handoff-check" disabled>
-                  <option value="pass">Tests pass</option>
-                  <option value="fail">One test fails</option>
-                </select>
-              </div>
-              <div class="handoff-output">
-                <p class="handoff-output-label" id="handoff-output-label" role="status"></p>
-                <pre aria-labelledby="handoff-output-label"><code id="handoff-output"></code></pre>
-              </div>
-              <div class="handoff-actions">
-                <button class="button" id="handoff-next" type="submit">Capture snapshot</button>
-                <button class="handoff-reset" id="handoff-reset" type="button" hidden>Reset</button>
-              </div>
-            </form>
-          </figure>
-        </div>
-      </article>
+        </article>
+      </div>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills &amp; certificates</h2>
-      <div class="skills-layout">
-        <dl class="skill-list">
-          <div>
-            <dt>AI engineering</dt>
-            <dd><span class="skill-level">Learning focus</span> Retrieval-augmented generation (RAG), LLM workflows, and AI-assisted development.</dd>
-          </div>
-          <div>
-            <dt>Machine learning</dt>
-            <dd><span class="skill-level">Learning focus</span> Data preparation, baseline models, and model evaluation.</dd>
-          </div>
-          <div>
-            <dt>DevOps</dt>
-            <dd><span class="skill-level">Learning focus</span> Git workflows, Linux and shell basics, Docker containers, and CI/CD pipelines.</dd>
-          </div>
-          <div>
-            <dt>Programming &amp; data</dt>
-            <dd>Python, Java, TypeScript, PHP, HTML, CSS, SQL, and Microsoft Excel.</dd>
-          </div>
-          <div>
-            <dt>Networking &amp; security</dt>
-            <dd>Cisco coursework in switching, routing, wireless networking, network automation, and cybersecurity fundamentals.</dd>
-          </div>
-        </dl>
-        <div class="credential-panel">
-          <h3>Course certificates</h3>
-          <ul class="credentials">
-            <li>
-              <strong>SQL and Relational Databases 101</strong>
-              <span>IBM Skills Network via Cognitive Class</span>
-            </li>
-            <li>
-              <strong>Programming using Java</strong>
-              <span>Infosys</span>
-            </li>
-            <li>
-              <strong>Introduction to Modern AI and Introduction to Data Science</strong>
-              <span>Cisco Networking Academy</span>
-            </li>
-          </ul>
-          <details>
-            <summary>More Cisco Networking Academy courses</summary>
-            <ul>
-              <li>CCNA: Enterprise Networking, Security, and Automation</li>
-              <li>CCNA: Switching, Routing, and Wireless Essentials</li>
-              <li>Networking Basics</li>
-              <li>Introduction to Cybersecurity</li>
-              <li>Python Essentials 1 and 2</li>
+    <div class="profile-band">
+      <section class="section wrap" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills &amp; certificates</h2>
+        <div class="skills-layout">
+          <dl class="skill-list">
+            <div>
+              <dt>AI engineering</dt>
+              <dd><span class="skill-level">Learning focus</span> Retrieval-augmented generation (RAG), LLM workflows, and AI-assisted development.</dd>
+            </div>
+            <div>
+              <dt>Machine learning</dt>
+              <dd><span class="skill-level">Learning focus</span> Data preparation, baseline models, and model evaluation.</dd>
+            </div>
+            <div>
+              <dt>DevOps</dt>
+              <dd><span class="skill-level">Learning focus</span> Git workflows, Linux and shell basics, Docker containers, and CI/CD pipelines.</dd>
+            </div>
+            <div>
+              <dt>Programming &amp; data</dt>
+              <dd>Python, Java, TypeScript, PHP, HTML, CSS, SQL, and Microsoft Excel.</dd>
+            </div>
+            <div>
+              <dt>Networking &amp; security</dt>
+              <dd>Cisco coursework in switching, routing, wireless networking, network automation, and cybersecurity fundamentals.</dd>
+            </div>
+          </dl>
+          <div class="credential-panel">
+            <h3>Course certificates</h3>
+            <ul class="credentials">
+              <li>
+                <strong>SQL and Relational Databases 101</strong>
+                <span>IBM Skills Network via Cognitive Class</span>
+              </li>
+              <li>
+                <strong>Programming using Java</strong>
+                <span>Infosys</span>
+              </li>
+              <li>
+                <strong>Introduction to Modern AI and Introduction to Data Science</strong>
+                <span>Cisco Networking Academy</span>
+              </li>
             </ul>
-          </details>
+            <details>
+              <summary>More Cisco Networking Academy courses</summary>
+              <ul>
+                <li>CCNA: Enterprise Networking, Security, and Automation</li>
+                <li>CCNA: Switching, Routing, and Wireless Essentials</li>
+                <li>Networking Basics</li>
+                <li>Introduction to Cybersecurity</li>
+                <li>Python Essentials 1 and 2</li>
+              </ul>
+            </details>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section background-layout" id="about" aria-labelledby="background-title">
-      <h2 id="background-title">Education &amp; experience</h2>
-      <div class="timeline">
-        <article class="timeline-entry">
-          <p class="entry-date">2024–2028 (expected)</p>
-          <h3>Indore Institute of Science &amp; Technology</h3>
-          <p>B.Tech in Computer Science &amp; Engineering</p>
-          <p>Coursework includes operating systems, software engineering, data structures, and algorithm design.</p>
-        </article>
-        <article class="timeline-entry">
-          <p class="entry-date">2021–2023</p>
-          <h3>Freelancer at Funngro</h3>
-          <p>Completed editing assignments and helped with technical tasks. Some assignments involved Microsoft Excel.</p>
-        </article>
-      </div>
-    </section>
+      <section class="section background-layout wrap" id="about" aria-labelledby="background-title">
+        <h2 id="background-title">Education &amp; experience</h2>
+        <div class="timeline">
+          <article class="timeline-entry">
+            <p class="entry-date">2024–2028 (expected)</p>
+            <h3>Indore Institute of Science &amp; Technology</h3>
+            <p>B.Tech in Computer Science &amp; Engineering</p>
+            <p>Coursework includes operating systems, software engineering, data structures, and algorithm design.</p>
+          </article>
+          <article class="timeline-entry">
+            <p class="entry-date">2021–2023</p>
+            <h3>Freelancer at Funngro</h3>
+            <p>Completed editing assignments and helped with technical tasks. Some assignments involved Microsoft Excel.</p>
+          </article>
+        </div>
+      </section>
+    </div>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <section class="section contact wrap" id="contact" aria-labelledby="contact-title">
       <div class="contact-intro">
         <h2 id="contact-title">Contact me</h2>
         <p>I’m open to internships in Indore or remotely.</p>
