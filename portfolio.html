@@ -38,7 +38,16 @@
           <a class="hero-contact" href="#contact">Contact me</a>
         </div>
       </div>
-      <img class="hero-art" src="assets/processor-study.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="hero-media">
+        <div class="hero-artwork" aria-hidden="true">
+          <div class="hero-tilt">
+            <img class="hero-art" src="assets/processor-study.webp" width="1536" height="1024" alt="" fetchpriority="high">
+            <span class="hero-plate hero-plate-top"></span>
+            <span class="hero-plate hero-plate-middle"></span>
+            <span class="hero-plate hero-plate-base"></span>
+          </div>
+        </div>
+      </div>
       <dl class="at-a-glance">
         <div>
           <dt>Based in</dt>
@@ -59,13 +68,13 @@
       <div class="wrap">
         <h2 id="work-heading">Selected work</h2>
         <article class="project-entry" aria-labelledby="localsathi-title">
-          <div class="project-kicker">
-            <span>Founder</span>
-            <span>Live web app</span>
-          </div>
           <div class="project-layout">
             <div class="project-copy">
               <h3 id="localsathi-title">LocalSathi</h3>
+              <ul class="project-meta" role="list">
+                <li><strong>Founder</strong></li>
+                <li>Live web app</li>
+              </ul>
               <p class="lead">Skilled work close to home for factories and workshops in Pithampur.</p>
               <p>A bilingual hiring platform connecting machine operators, welders, ITI fitters, and assembly workers with local factories and workshops across Pithampur, Sagore, Rau, and Mhow.</p>
               <p>Workers can publish skill profiles, filter openings by trade and experience, and track applications, while employers browse the worker directory, post jobs, and send hiring invitations.</p>
@@ -88,24 +97,41 @@
                   <button class="lang-toggle" type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
                 </span>
               </figcaption>
-              <div class="handoff-track" id="ls-tabs" role="tablist" aria-label="LocalSathi app views">
-                <button type="button" role="tab" id="ls-tab-jobs" data-view="jobs" aria-selected="true" tabindex="0" aria-controls="ls-preview-panel"><strong>Jobs</strong><span>Filter openings</span></button>
-                <button type="button" role="tab" id="ls-tab-workers" data-view="workers" aria-selected="false" tabindex="-1" aria-controls="ls-preview-panel"><strong>Workers</strong><span>Skill directory</span></button>
-                <button type="button" role="tab" id="ls-tab-dashboards" data-view="dashboards" aria-selected="false" tabindex="-1" aria-controls="ls-preview-panel"><strong>Dashboards</strong><span>Track &amp; invite</span></button>
-                <button type="button" role="tab" id="ls-tab-support" data-view="support" aria-selected="false" tabindex="-1" aria-controls="ls-preview-panel"><strong>Support</strong><span>Built-in guide</span></button>
+              <div class="flow-path" id="ls-flow">
+                <div class="flow-route" aria-hidden="true">
+                  <span class="flow-progress"></span><span class="flow-packet"></span>
+                </div>
+                <div class="handoff-track" id="ls-tabs" role="tablist" aria-label="LocalSathi app views">
+                  <button type="button" role="tab" id="ls-tab-jobs" data-view="jobs" aria-selected="true" tabindex="0" aria-controls="ls-preview-panel"><strong>Jobs</strong><span>Filter openings</span></button>
+                  <button type="button" role="tab" id="ls-tab-workers" data-view="workers" aria-selected="false" tabindex="-1" aria-controls="ls-preview-panel"><strong>Workers</strong><span>Skill directory</span></button>
+                  <button type="button" role="tab" id="ls-tab-dashboards" data-view="dashboards" aria-selected="false" tabindex="-1" aria-controls="ls-preview-panel"><strong>Dashboards</strong><span>Track &amp; invite</span></button>
+                  <button type="button" role="tab" id="ls-tab-support" data-view="support" aria-selected="false" tabindex="-1" aria-controls="ls-preview-panel"><strong>Support</strong><span>Built-in guide</span></button>
+                </div>
               </div>
               <div class="handoff-demo" id="ls-preview-panel" role="tabpanel" aria-labelledby="ls-tab-jobs">
                 <h4 id="ls-preview-title">Search factory &amp; workshop jobs</h4>
                 <p class="handoff-guide" id="ls-preview-guide">Filter open roles across Pithampur sectors by trade, job type, and experience.</p>
-                <div class="handoff-output">
+                <ol class="flow-scene" aria-label="Workflow" role="list">
+                  <li data-state="ready"><i class="scene-icon scene-start" aria-hidden="true"></i><strong>Filter openings</strong></li>
+                  <li data-state="ready"><i class="scene-icon scene-file" aria-hidden="true"></i><strong>Review a role</strong></li>
+                  <li data-state="ready"><i class="scene-icon scene-send" aria-hidden="true"></i><strong>Apply</strong></li>
+                </ol>
+                <details class="handoff-output">
+                  <summary id="ls-preview-details">Example details</summary>
                   <p class="handoff-output-label" id="ls-preview-route">Route: /jobs · English UI</p>
                   <pre aria-labelledby="ls-preview-route"><code id="ls-preview-body">Trades: CNC Operator · Welder · ITI Fitter
 Areas: Sector 1–3, Pithampur · Sagore · Rau · Mhow
 Filters: Job type, minimum experience, urgent hiring</code></pre>
-                </div>
+                </details>
                 <div class="handoff-actions">
+                  <button class="button" id="ls-flow-play" type="button" hidden>Run live demo</button>
                   <button class="outline-button" id="ls-preview-next" type="button" hidden>Next: Workers</button>
                   <a class="preview-link" id="ls-preview-link" href="https://localsathii.in/jobs" target="_blank" rel="noopener noreferrer">Open /jobs</a>
+                </div>
+                <div class="demo-activity" id="ls-activity" hidden>
+                  <div class="demo-activity-header"><h5>Demo activity</h5><span class="demo-activity-state"></span></div>
+                  <ol class="demo-events" role="list"></ol>
+                  <p class="visually-hidden" role="status"></p>
                 </div>
               </div>
             </figure>
@@ -113,13 +139,13 @@ Filters: Job type, minimum experience, urgent hiring</code></pre>
         </article>
 
         <article class="project-entry" aria-labelledby="work-title">
-          <div class="project-kicker">
-            <span>Project proposal</span>
-            <span>NexusMCP</span>
-          </div>
           <div class="project-layout">
             <div class="project-copy">
               <h3 id="work-title">AI Handoff System</h3>
+              <ul class="project-meta" role="list">
+                <li>Project proposal</li>
+                <li>NexusMCP</li>
+              </ul>
               <p class="lead">How can a coding assistant pick up a half-finished task after the previous session ends?</p>
               <p>My lab proposal describes a local server that gives the next assistant a structured snapshot of the work in progress. It would carry over unstaged Git changes, decisions already made, and pending tasks.</p>
               <p>The design uses <strong>Node.js</strong> to expose snapshots as MCP resources over stdio. It pairs <strong>simple-git</strong> and <strong>SQLite</strong> for diff tracking with <strong>Zod</strong> and <strong>JSON Schema</strong> to validate the data.</p>
@@ -127,12 +153,17 @@ Filters: Job type, minimum experience, urgent hiring</code></pre>
             </div>
             <figure class="handoff">
               <figcaption>Interactive handoff simulation</figcaption>
-              <ol class="handoff-track" id="handoff-track" aria-label="Handoff stages" role="list">
-                <li><strong>Capture</strong><span></span></li>
-                <li><strong>Validate</strong><span></span></li>
-                <li><strong>Preflight</strong><span></span></li>
-                <li><strong>Resume</strong><span></span></li>
-              </ol>
+              <div class="flow-path" id="handoff-flow">
+                <div class="flow-route" aria-hidden="true">
+                  <span class="flow-progress"></span><span class="flow-packet"></span>
+                </div>
+                <ol class="handoff-track" id="handoff-track" aria-label="Handoff stages" role="list">
+                  <li aria-current="step" data-state="current"><strong>Capture</strong><span>Current</span></li>
+                  <li data-state="waiting"><strong>Validate</strong><span>Waiting</span></li>
+                  <li data-state="waiting"><strong>Preflight</strong><span>Waiting</span></li>
+                  <li data-state="waiting"><strong>Resume</strong><span>Waiting</span></li>
+                </ol>
+              </div>
               <form class="handoff-demo" id="handoff-demo" aria-labelledby="handoff-title" hidden>
                 <h4 id="handoff-title"></h4>
                 <p class="handoff-guide" id="handoff-guide"></p>
@@ -147,13 +178,25 @@ Filters: Job type, minimum experience, urgent hiring</code></pre>
                     <option value="fail">One test fails</option>
                   </select>
                 </div>
-                <div class="handoff-output">
-                  <p class="handoff-output-label" id="handoff-output-label" role="status"></p>
+                <ol class="flow-scene" id="handoff-scene" aria-label="Snapshot path" role="list">
+                  <li data-state="ready"><i class="scene-icon scene-start" aria-hidden="true"></i><strong>Workspace</strong></li>
+                  <li data-state="waiting"><i class="scene-icon scene-file" aria-hidden="true"></i><strong>Snapshot</strong></li>
+                  <li data-state="waiting"><i class="scene-icon scene-send" aria-hidden="true"></i><strong>Next assistant</strong></li>
+                </ol>
+                <p class="handoff-output-label" id="handoff-output-label" role="status"></p>
+                <details class="handoff-output">
+                  <summary>Snapshot details</summary>
                   <pre aria-labelledby="handoff-output-label"><code id="handoff-output"></code></pre>
-                </div>
+                </details>
                 <div class="handoff-actions">
+                  <button class="button" id="handoff-play" type="button">Run live demo</button>
                   <button class="outline-button" id="handoff-next" type="submit">Capture snapshot</button>
                   <button class="handoff-reset" id="handoff-reset" type="button" hidden>Reset</button>
+                </div>
+                <div class="demo-activity" id="handoff-activity">
+                  <div class="demo-activity-header"><h5>Demo activity</h5><span class="demo-activity-state"></span></div>
+                  <ol class="demo-events" role="list"></ol>
+                  <p class="visually-hidden" role="status"></p>
                 </div>
               </form>
             </figure>
@@ -252,6 +295,10 @@ Filters: Job type, minimum experience, urgent hiring</code></pre>
             <h3>Phone</h3>
             <a class="contact-address" href="tel:+918641031021">+91 86410 31021</a>
           </div>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/rahul-bhagat-206174346/">LinkedIn</a>
+            <a href="https://github.com/rahulbhagatcse2024">GitHub</a>
+          </div>
         </div>
 
         <form id="contact-form" class="contact-form" aria-labelledby="message-title" hidden>
@@ -283,10 +330,6 @@ Filters: Job type, minimum experience, urgent hiring</code></pre>
         </form>
       </div>
 
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/rahul-bhagat-206174346/">LinkedIn</a>
-        <a href="https://github.com/rahulbhagatcse2024">GitHub</a>
-      </div>
     </section>
   </main>
 
